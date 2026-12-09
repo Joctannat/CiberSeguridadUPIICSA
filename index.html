@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="es">
+
+
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Portal de Ciberseguridad Estudiantil</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500&display=swap">
+<style>
+:root{--bg:#F4F7F5;--surface:#FFFFFF;--ink:#102A43;--muted:#4A5E70;--line:#CBD8D3;--accent:#0E7C7B;--accent-ink:#FFFFFF;--alert:#C63D3D;--ok:#2E8B57;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0C1A24;--surface:#142634;--ink:#E8F0F2;--muted:#9DB2BD;--line:#264152;--accent:#3FC1BE;--accent-ink:#06222A;--alert:#FF7A7A;--ok:#5CD08F;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0C1A24;--surface:#142634;--ink:#E8F0F2;--muted:#9DB2BD;--line:#264152;--accent:#3FC1BE;--accent-ink:#06222A;--alert:#FF7A7A;--ok:#5CD08F;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans",system-ui,sans-serif;line-height:1.6;font-size:17px}
+main{flex:1}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.1;margin:0}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+header.top{border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:16px;padding-bottom:16px;flex-wrap:wrap}
+.brand{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.1rem;text-decoration:none;color:var(--ink)}
+nav a{margin-left:18px;text-decoration:none;color:var(--muted);font-weight:500;padding-bottom:4px}
+nav a:hover{color:var(--ink)}
+nav a.activo{color:var(--ink);border-bottom:3px solid var(--accent)}
+.vista{display:none}
+.vista.on{display:block}
+.hero{padding:72px 0 56px}
+.hero h1{font-size:clamp(2.4rem,7vw,4.6rem);font-weight:800;max-width:13ch;letter-spacing:-.02em}
+.hero p{max-width:56ch;color:var(--muted);font-size:1.15rem;margin:22px 0 28px}
+.btn{display:inline-block;background:var(--accent);color:var(--accent-ink);padding:13px 22px;border-radius:8px;font-weight:500;text-decoration:none;margin:0 10px 10px 0}
+.btn.sec{background:transparent;color:var(--accent);border:2px solid var(--accent)}
+.checker{margin-top:34px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:22px;max-width:520px}
+.checker label{font-weight:500;display:block;margin-bottom:8px}
+.checker input{width:100%;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}
+.bar{height:8px;border-radius:4px;background:var(--line);margin-top:12px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--alert);transition:width .25s,background .25s}
+.checker small{display:block;margin-top:8px;color:var(--muted)}
+.pagina{padding:56px 0}
+.pagina h1{font-size:clamp(2rem,5vw,3.2rem);margin-bottom:12px}
+.pagina .intro{max-width:60ch;color:var(--muted);margin:0 0 32px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.two h2{font-size:clamp(1.6rem,3.5vw,2.2rem);margin-bottom:14px}
+.two p{margin:0;max-width:60ch}
+.risks{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.risk{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--alert);border-radius:6px;padding:20px}
+.risk h3{font-size:1.2rem;margin-bottom:8px}
+.risk p{margin:0 0 10px;color:var(--muted)}
+.risk b{color:var(--ink)}
+ul.tips{padding-left:20px;max-width:64ch}
+ul.tips li{margin-bottom:10px}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:.95rem;text-align:center}
+
+.splash{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;text-align:center;background:var(--bg);color:var(--ink);transition:opacity .5s ease,visibility .5s}
+.splash.fuera{opacity:0;visibility:hidden}
+.splash small{font-family:"IBM Plex Sans",sans-serif;font-size:1rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.splash h2{font-size:clamp(2rem,7vw,4rem);font-weight:800;letter-spacing:-.02em;max-width:18ch}
+.splash h2 span{color:var(--accent)}
+.splash .tiempo{width:min(260px,60vw);height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.splash .tiempo i{display:block;height:100%;width:100%;background:var(--accent);transform-origin:left;animation:cuenta 5s linear forwards}
+@keyframes cuenta{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.datos{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.dato{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:6px;padding:20px}
+.dato h3{font-size:1.2rem;margin-bottom:8px}
+.dato p{margin:0;color:var(--muted)}
+@media(max-width:720px){.two{grid-template-columns:1fr;gap:28px}nav a{margin:0 14px 0 0}.hero{padding-top:44px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* ===== Revista: ¿Sabías qué? ===== */
+.rev-mast{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:4px solid var(--ink);border-bottom:1px solid var(--ink);padding:8px 0;font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.rev-portada{padding:36px 0 28px;border-bottom:1px solid var(--line)}
+.rev-portada .kicker{color:var(--accent);font-weight:500;letter-spacing:.14em;text-transform:uppercase;font-size:.9rem;margin:0 0 10px}
+.rev-portada h1{font-size:clamp(2.4rem,7.5vw,5rem);font-weight:800;letter-spacing:-.025em;max-width:15ch;margin:0 0 16px}
+.rev-portada .intro{margin:0;font-size:1.15rem}
+.rev-sec{display:flex;align-items:baseline;gap:14px;margin:48px 0 20px;border-bottom:2px solid var(--ink);padding-bottom:8px}
+.rev-sec span{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;color:var(--accent);font-size:1rem;letter-spacing:.1em;text-transform:uppercase}
+.rev-sec h2{font-size:clamp(1.7rem,4vw,2.6rem);letter-spacing:-.01em}
+.rev-lead{display:grid;grid-template-columns:2fr 1fr;gap:36px;align-items:start}
+.rev-cols{column-count:2;column-gap:34px;column-rule:1px solid var(--line);margin:0;text-align:justify;hyphens:auto}
+.rev-cols::first-letter{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:4.4em;float:left;line-height:.78;padding:6px 10px 0 0;color:var(--accent)}
+.rev-stats{display:grid;gap:14px}
+.rev-stat{background:var(--surface);border:1px solid var(--line);border-top:5px solid var(--accent);border-radius:6px;padding:16px 18px}
+.rev-stat b{display:block;font-family:"Bricolage Grotesque",sans-serif;font-size:3rem;line-height:1;color:var(--accent);font-weight:800}
+.rev-stat span{display:block;margin-top:6px;color:var(--muted);font-size:.95rem}
+.rev-pull{margin:44px 0 0;padding:22px 0 22px 26px;border-left:6px solid var(--accent);font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:clamp(1.5rem,3.6vw,2.4rem);line-height:1.2;max-width:26ch}
+.rev-pull small{display:block;margin-top:12px;font-family:"IBM Plex Sans",sans-serif;font-weight:400;font-size:.85rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.rev-duo{display:grid;grid-template-columns:1fr 1fr;gap:36px}
+.rev-duo article{border-top:3px solid var(--ink);padding-top:14px}
+.rev-duo h3{font-size:1.5rem;margin-bottom:10px}
+.rev-duo p{margin:0;color:var(--muted)}
+.rev-emo{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:22px}
+.rev-emo div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px}
+.rev-emo h4{margin:0 0 6px;font-family:"Bricolage Grotesque",sans-serif;font-size:1.25rem;color:var(--alert)}
+.rev-emo em{display:block;color:var(--muted)}
+.rev-caso{background:var(--ink);color:var(--bg);border-radius:12px;padding:clamp(24px,5vw,44px);margin-top:12px}
+.rev-caso .tag{display:inline-block;background:var(--alert);color:#fff;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;padding:4px 10px;border-radius:4px;margin-bottom:16px}
+.rev-caso h3{font-size:clamp(1.6rem,4vw,2.5rem);margin-bottom:6px}
+.rev-caso .fecha{opacity:.75;margin:0 0 18px}
+.rev-caso p{margin:0 0 12px;max-width:62ch}
+@media(max-width:720px){.rev-lead,.rev-duo{grid-template-columns:1fr}.rev-cols{column-count:1}}
+
+/* ===== Inicio: texto + imágenes a la derecha ===== */
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:48px;align-items:center}
+.hero-img{display:flex;flex-direction:column;align-items:center;gap:28px}
+.hero-img img{max-width:100%;height:auto;display:block}
+@media(max-width:860px){.hero-grid{grid-template-columns:1fr;gap:32px}}
+
+/* ===== Casos desplegables ===== */
+details.rev-caso{margin-top:16px;padding:0}
+details.rev-caso summary{list-style:none;cursor:pointer;position:relative;padding:clamp(22px,4vw,36px);padding-right:calc(clamp(22px,4vw,36px) + 44px)}
+details.rev-caso summary::-webkit-details-marker{display:none}
+details.rev-caso summary::after{content:"";position:absolute;right:clamp(22px,4vw,36px);top:50%;width:12px;height:12px;margin-top:-10px;border-right:3px solid currentColor;border-bottom:3px solid currentColor;transform:rotate(45deg);transition:transform .25s}
+details.rev-caso[open] summary::after{transform:rotate(-135deg);margin-top:-2px}
+details.rev-caso summary .fecha{margin-bottom:0}
+details.rev-caso summary:focus-visible{outline:3px solid var(--accent);outline-offset:-3px;border-radius:12px}
+.caso-cuerpo{padding:0 clamp(22px,4vw,36px) clamp(22px,4vw,36px);border-top:1px solid rgba(128,128,128,.35);padding-top:20px}
+.caso-cuerpo a{color:inherit;font-weight:500}
+.caso-cuerpo .contenedor-imagenes{flex-wrap:wrap;gap:20px;margin:18px 0}
+.caso-cuerpo img{max-width:100%}
+</style>
+</head>
+
+
+
+
+<body>
+<div class="splash" id="splash" role="status" aria-live="polite">
+<small>Bienvenidos</small>
+<h2>Metodología de la investigación <span>2CV22</span></h2>
+<div class="tiempo" aria-hidden="true"><i></i></div>
+</div>
+
+<header class="top"><div class="wrap">
+<a class="brand" href="#inicio">Ciberseguridad Estudiantil</a>
+<nav aria-label="Principal">
+<a href="#inicio" data-v="inicio">Inicio</a>
+<a href="#mision-vision" data-v="mision-vision">Misión y visión</a>
+<a href="#riesgos" data-v="riesgos">Riesgos</a>
+<a href="#consejos" data-v="consejos">Consejos</a>
+<a href="#sabias" data-v="sabias">¿Sabías qué?</a>
+</nav>
+</div></header>
+
+<main>
+<div class="vista" id="v-inicio"><div class="wrap hero"><div class="hero-grid">
+<div class="hero-txt">
+<h1>Bienvenido a tu portal de ciberseguridad</h1>
+<p>Aquí encontrarás información clara sobre los riesgos digitales que enfrentamos como estudiantes y cómo protegerte. Navegar seguro empieza por conocer las amenazas.</p>
+
+
+
+<div class="checker">
+<label for="pw">Prueba la fortaleza de una contraseña</label>
+<input id="pw" type="text" autocomplete="off" placeholder="Escribe una contraseña de ejemplo">
+<div class="bar" aria-hidden="true"><i id="fill"></i></div>
+<small id="msg" aria-live="polite">Se evalúa en tu dispositivo; no se envía a ningún lado. No uses tu contraseña real.</small>
+</div>
+</div>
+<div class="hero-img">
+  <div class="logo"><img src="logo poli.webp" alt="Logo del Politécnico" style="width: 10cm; height: auto; border-radius:10px;"></div>
+  <div class="logo"><img src="logoupi.webp" alt="Logo UPIICSA" style="width: 5cm; height: auto; border-radius:5px;"></div>
+</div>
+</div></div></div>
+
+<div class="vista" id="v-mision-vision"><div class="wrap pagina">
+<h1>Misión y visión</h1>
+<p class="intro">Lo que buscamos como portal informativo para la comunidad de upiicsa .</p>
+<div class="two">
+<div><h2>Misión</h2><p>Informar y concientizar a la comunidad upiicsa sobre los riesgos de la ciberseguridad, como el phishing, el robo de cuentas y la exposición de datos personales, con contenido accesible que fomente hábitos digitales responsables dentro y fuera del aula.</p></div>
+<div><h2>Visión</h2><p>Ser el punto de referencia estudiantil en cultura de ciberseguridad: una comunidad que reconoce las amenazas y mostrarte información clara y breve.</p></div>
+
+</div><br>
+<h1>¿Quieres platicarnos tu caso?</h1>
+<P>Nuestros canales<p>
+  <p>Correo electrónico: <a href="mailto:oscarurielcardoso@gmail.com">oscarurielcardoso@gmail.com</a></p>
+  <p>Correo electrónico: <a href="mailto:fernanflop2308@gmail.com">fernanflop2308@gmail.com</a></p><br>
+
+
+
+</div>
+</div>
+
+<div class="vista" id="v-riesgos"><div class="wrap pagina">
+<h1>Riesgos que sí te afectan</h1>
+<p class="intro">Estas son las amenazas más comunes en el entorno estudiantil.</p>
+<div class="risks">
+<article class="risk"><h3>Phishing</h3><p>Correos o mensajes falsos que simulan ser de la escuela, un banco o una plataforma para robar tus datos.</p><p><b>Señal:</b> urgencia, enlaces extraños y errores de redacción.</p></article>
+<article class="risk"><h3>Contraseñas débiles</h3><p>Usar la misma clave en varias cuentas permite que una filtración abra todas las demás.</p><p><b>Señal:</b> tu clave incluye tu nombre o fecha de nacimiento.</p></article>
+<article class="risk"><h3>Wi-Fi públicas</h3><p>Redes abiertas en cafeterías o bibliotecas pueden permitir que otros intercepten tu información.</p><p><b>Señal:</b> la red no pide contraseña.</p></article>
+<article class="risk"><h3>Malware</h3><p>Programas piratas, archivos adjuntos o apps no oficiales pueden instalar software que espía o daña tu equipo.</p><p><b>Señal:</b> el equipo se vuelve lento o muestra anuncios inesperados.</p></article>
+<article class="risk"><h3>Ingeniería social</h3><p>Personas que te manipulan para que entregues códigos, claves o acceso a tus cuentas.</p><p><b>Señal:</b> te piden un código de verificación que llegó a tu teléfono.</p></article>
+<article class="risk"><h3>Exposición en redes</h3><p>Compartir ubicación, horarios o datos escolares facilita el acoso, la suplantación y el robo de identidad.</p><p><b>Señal:</b> tu perfil es público y muestra datos personales.</p></article>
+</div>
+</div></div>
+
+<div class="vista" id="v-consejos"><div class="wrap pagina">
+<h1>Buenas practicas que necesitamos hacer</h1>
+<p class="intro">Pequeñas acciones que reducen mucho tu riesgo.</p>
+<ul class="tips">
+<li>Usa una contraseña distinta y larga para cada cuenta, y guárdalas en un gestor de contraseñas.</li>
+<li>Activa la verificación en dos pasos en tu correo y redes sociales.</li>
+<li>Revisa el remitente y el enlace antes de abrir cualquier mensaje que pida datos.</li>
+<li>Mantén actualizados tu sistema, tus apps y tu antivirus.</li>
+<li>Evita iniciar sesión en cuentas importantes desde redes Wi-Fi públicas.</li>
+<li>Si recibes un mensaje sospechoso, repórtalo a tu escuela y no lo reenvíes.</li>
+</ul>
+
+<h2>CANALES DE AYUDA</h2><br>
+<h3>Policía Cibernética de la SSC CDMX:</h3> <p>Atención las 24 horas por robo de identidad, fraudes, ciberacoso y violencia digital.</p>
+<h3>55 5242 5100 ext. 5086</h3>
+<p>Guardia Nacional CERT-MX:</p> <p>Ofrece orientación ante delitos cibernéticos, extorsión, phishing o suplantación de identidad,<br>
+  a través del:</p> <h3>088</h3>
+
+
+
+
+</div></div>
+
+
+
+<div class="vista" id="v-sabias"><div class="wrap pagina">
+<div class="rev-mast"><span>Edición especial</span><span>Ciberseguridad estudiantil</span><span>2CV22</span></div>
+<header class="rev-portada">
+<p class="kicker">¿Sabías qué...?</p>
+<h1>Lo que debes saber para no caer</h1>
+<p class="intro">Datos curiosos que te ayudarán a entender por qué la ciberseguridad importa en tu día a día, y casos relacionados con el abuso digital.</p>
+</header>
+
+<div class="rev-sec"><span>01</span><h2>La contraseña segura</h2></div>
+<div class="rev-lead">
+<p class="rev-cols">Una contraseña segura debe ser larga, única y difícil de adivinar. CISA recomienda usar al menos 16 caracteres, preferiblemente generados aleatoriamente o mediante una frase de contraseña formada por varias palabras no relacionadas. Evita contraseñas predecibles como “123456”, “contraseña123”, fechas de nacimiento, nombres de mascotas o secuencias del teclado. NIST recomienda que los sistemas permitan contraseñas de hasta al menos 64 caracteres y que las contraseñas se almacenen cifradas mediante hash y salt, no en texto plano.</p>
+<aside class="rev-stats" aria-label="Cifras clave">
+<div class="rev-stat"><b>16+</b><span>caracteres mínimos que recomienda CISA</span></div>
+<div class="rev-stat"><b>64</b><span>caracteres que NIST recomienda permitir</span></div>
+</aside>
+</div>
+
+<blockquote class="rev-pull">Su objetivo no es vulnerar la tecnología, sino explotar la confianza.<small>Sobre el phishing</small></blockquote>
+
+<div class="rev-sec"><span>02</span><h2>Los engaños más comunes</h2></div>
+<div class="rev-duo">
+<article>
+<h3>Phishing</h3>
+<p>Forma de ingeniería social en la que un atacante se hace pasar por una persona, empresa o institución confiable para inducir a la víctima a entregar datos sensibles, pagar dinero, descargar malware o realizar otra acción perjudicial. Su objetivo principal no es vulnerar directamente la tecnología, sino explotar la confianza, la prisa, el miedo o la curiosidad de las personas.</p>
+</article>
+<article>
+<h3>Ingeniería social</h3>
+<p>Conjunto de técnicas de manipulación psicológica que buscan que una persona revele información confidencial o ejecute una acción insegura. Los atacantes suelen investigar previamente a su objetivo: hábitos, relaciones laborales, redes sociales, proveedores o procedimientos internos para hacer el engaño más creíble.</p>
+</article>
+</div>
+<h3 style="margin-top:32px">Las emociones más aprovechadas</h3>
+<div class="rev-emo">
+<div><h4>Urgencia</h4><em>“Tu cuenta será bloqueada hoy”.</em></div>
+<div><h4>Miedo</h4><em>“Se detectó actividad fraudulenta; paga la multa ahora”.</em></div>
+<div><h4>Autoridad</h4><em>Mensajes que aparentan venir de un jefe, banco, entidad gubernamental o soporte técnico.</em></div>
+</div>
+
+<div class="rev-sec"><span>03</span><h2>Te contamos que...</h2></div>
+<p class="intro">Casos reales que les sucedieron a estudiantes como tú.</p>
+<details class="rev-caso">
+<summary><span class="tag">Caso real</span>
+<h3>Facultad de Ciencias de la UNAM</h3>
+<p class="fecha">Febrero de 2020</p></summary>
+<div class="caso-cuerpo">
+<p>Una estudiante denunció a un compañero de 21 años tras sorprenderlo tomándole fotografías con su celular dentro de uno de los baños del plantel.</p>
+<p>Vigilantes universitarios lo detuvieron y lo pusieron a disposición de la fiscalía capitalina, logrando la primera vinculación a proceso en la CDMX bajo el marco de las reformas contra la violencia digital y el acoso sexual.</p>
+<p>El detenido fue puesto a disposición de la Fiscalía Especializada para la Atención de Delitos Sexuales y un juez de control le impuso medidas cautelares</p>
+<p> y un juez de control le impuso medidas cautelares, como presentación periódica y restricción de acercamiento.</p>
+<p>Paro y pliego de exigencias de estudiantes organizadas: Del 11 al 14 de febrero de 2020, la Asamblea de Mujeres Organizadas de la Facultad de Ciencias </p>
+<p>(AMOFC) realizó un paro y presentó un Pliego de exigencias de la Facultad de Ciencias en protesta contra la violencia de género  y por la falta de respuestas institucionales</p>
+<div class="contenedor-imagenes">
+  <div class="ley"><img src="../ciber/ley.jpg" alt="unam" style="width: 6cm; height: auto; border-radius:15px;"></div>
+  <div class="ley"><img src="../ciber/ley2.jpg" alt="unam" style="width: 6cm; height: auto; border-radius:15px;"></div>
+  <div class="ley"><img src="../ciber/ley3.jpg" alt="unam" style="width: 6cm; height: auto; border-radius:15px;"></div>
+
+<style>
+.contenedor-imagenes {
+  display:flex;
+  gap:2cm;
+  align-items: center;
+}
+.contenedor-imagenes {
+  display:flex;
+  gap:2cm;
+  align-items: center;
+}
+</style>
+</div>
+<p>REFERENCIAS</P>
+  <P>Gaceta.unam.mx</p>
+  <a href="https://www.gaceta.unam.mx/alumna-de-la-unam-denuncia-y-logra-el-primer-caso-de-vinculacion-a-proceso-por-la-ley-olimpia/">CLICK PARA VISUALIZAR</a>
+
+
+</div>
+</details>
+
+<details class="rev-caso">
+<summary><span class="tag">Caso real</span>
+<h3>Alumnas del Instituto Politécnico Nacional (IPN)</h3>
+<p class="fecha">Octubre 2023</p></summary>
+<div class="caso-cuerpo">
+<p>Alumnas del Instituto Politécnico Nacional denunciaron a un exestudiante (identificado como Diego "N") por alterar ycomercializar fotografías íntimas de compañeras,.</p>
+<p>ncluyendo imágenes manipuladas con inteligencia artificial. En las investigaciones se reportaron miles de archivosalterados y carpetas de investigación.</p>
+<p>por violación a la intimidad sexual, entre otros delitos.</p>
+<p>Diego 'N' creó, con inteligencia artificial, más de 50 mil imágenes de sus compañeras y pretendía venderlas como contenido íntimo</p>
+<p>A través de la cuenta de Instagram "Asamblea Justicia Digital IPN", un grupo de alumnas denunciaron que en la tablet de Diego 'N' encontraron imágenes </p>
+<p>acadas de las redes sociales de diversas alumnas y alteradas con inteligencia artificial para hacer que aparecieran desnudas.Al verse descubierto, el presunto agresor fue violento con ellas.</p>
+<p>Pese a que ocho alumnas de la misma institución denunciaron ante la Fiscalía General de Justicia de la Ciudad de México que Diego 'N' tenía miles de imágenes de desnudos de varias de ellas creadas</p>
+<p>con inteligencia artificial, a través de su cuenta de Instagram aseguraron que fueron revictimizadas por las autoridades del IPN y de la fiscalía.</p>
+<div class="contenedor-imagenes">
+  <div class="caso2"><img src="../ciber/caso2.jpg" alt="unam" style="width: 6cm; height: auto; border-radius:15px;"></div>
+  <div class="caso2"><img src="../ciber/caso.jpg" alt="unam" style="width: 6cm; height: auto; border-radius:15px;"></div>
+
+<style>
+.contenedor-imagenes {
+  display:flex;
+  gap:2cm;
+  align-items: center;
+}
+.contenedor-imagenes {
+  display:flex;
+  gap:2cm;
+  align-items: center;
+}
+</style>
+</div>
+<p>REFERENCIAS</P>
+  <P>La caderadeeva </p>
+  <a href="https://lacaderadeeva.com/actualidad/ley-olimpia-y-la-violencia-digital-contra-alumnas-del-ipn-que-ocurrio/8515">CLICK PARA VISUALIZAR</a>
+
+
+
+
+
+
+
+
+</div>
+</details>
+<h1>ADEMAS CREEMOS QUE ES IMPORTANTE QUE.....</h1>
+<h2>Robo de credenciales bancarias y ciberestafas financieras</h2>
+  <P>El robo de credenciales bancarias ocurre cuando una persona obtiene datos como usuario, contraseña, PIN, códigos de verificación, número de tarjeta o información de cuenta</P>
+  <P>para acceder a dinero o servicios financieros sin autorización. Los atacantes pueden usar esa información para hacer transferencias, compras, abrir cuentas fraudulentas </P>
+   <P>o suplantar la identidad de la víctima.</P>
+   <h3>Cómo ocurren las estafas, son:</h3>
+   <p>correos, mensajes o páginas falsas que imitan a un banco, tienda o servicio oficial para pedir contraseñas, códigos o datos de tarjeta. La FDIC advierte que las organizaciones</p>
+   <p>legítimas no solicitan información sensible por canales no seguros. </p>
+   <p>estafas por SMS o llamadas telefónicas en las que el delincuente se hace pasar por el banco, una empresa o una autoridad. La recomendación es no usar los datos de contacto incluidos</p>
+   <p> en el mensaje, sinollamar directamente al banco mediante el número de la tarjeta o el sitio oficial.</p>
+   <div class="contenedor-imagenes">
+   <div class="robo"><img src="../ciber/robo.webp" alt="rrecorrido" style="width: 6cm; height: auto; border-radius:15px;"></div>
+   <div class="robo"><img src="../ciber/robo1.webp" alt="recorrido2" style="width: 6cm; height: auto; border-radius:15px;"></div>
+   <div class="qr"><img src="../ciber/robo2.webp" alt="recorrido2" style="width: 7cm; height: auto; border-radius:15px;"></div>
+ </div><br>
+<h1>QUE HACER SI YA PASO</h1>
+<P>1.	Contacta de inmediato al banco: para bloquear tarjetas, suspender accesos y reportar movimientos sospechosos; si la aplicación lo permite, bloquear las tarjetas desde el celular, </P>
+<P> pero igualmente llama al banco.</P>
+<P>2.	Cambia las contraseñas: del banco, correo electrónico y otras cuentas que usen la misma clave; utiliza contraseñas largas, únicas y activa la autenticación multifactor.</P>
+<P>3.	Desconecta el dispositivo: de internet si hay sospecha miento de malware, para evitar que reciba órdenes remotas o propague la amenaza, se ejecuta un análisis completo con antivirus actualizado. </P>
+<p>REFERENCIAS</P>
+  <P>1.	FDIC — Proteja sus finanzas y su identidad en línea: </p>
+  <a href="https://www.fdic.gov/consumer-resource-center/2025-10/proteja-sus-finanzas-y-su-identidad-en-lineafdic">CLICK PARA VISUALIZAR</a>
+
+
+
+
+</div></div>
+
+
+
+</main>
+
+<footer><div class="wrap">© 2026 Cardoso Oscar,Flores Fernando,López Joctan Y Torres Diego Todos los derechos reservados.</div></footer>
+
+<script>
+(function(){
+var names=['inicio','mision-vision','riesgos','consejos','sabias'];
+function show(){
+var h=(location.hash||'').replace('#','');
+if(names.indexOf(h)<0)h='inicio';
+names.forEach(function(n){
+document.getElementById('v-'+n).classList.toggle('on',n===h);
+});
+document.querySelectorAll('nav a').forEach(function(a){
+a.classList.toggle('activo',a.getAttribute('data-v')===h);
+});
+window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',show);
+show();
+
+var splash=document.getElementById('splash');
+setTimeout(function(){
+splash.classList.add('fuera');
+setTimeout(function(){splash.style.display='none';},600);
+},5000);
+
+var pw=document.getElementById('pw'),fill=document.getElementById('fill'),msg=document.getElementById('msg');
+var base='Se evalúa en tu dispositivo; no se envía a ningún lado. No uses tu contraseña real.';
+pw.addEventListener('input',function(){
+var v=pw.value,s=0;
+if(v.length>=8)s++;
+if(v.length>=12)s++;
+if(/[a-z]/.test(v)&&/[A-Z]/.test(v))s++;
+if(/\d/.test(v))s++;
+if(/[^A-Za-z0-9]/.test(v))s++;
+var lv=[['','0%','var(--alert)'],['Muy débil','20%','var(--alert)'],['Débil','40%','var(--alert)'],['Aceptable','60%','#D9A400'],['Fuerte','80%','var(--ok)'],['Muy fuerte','100%','var(--ok)']];
+var r=v?lv[Math.max(1,s)]:lv[0];
+fill.style.width=r[1];fill.style.background=r[2];
+msg.textContent=v?'Nivel: '+r[0]+'. Una frase larga con símbolos suele ser mejor.':base;
+});
+})();
+</script>
+</body>
+</html>
