@@ -59,7 +59,7 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
 .splash h2{font-size:clamp(2rem,7vw,4rem);font-weight:800;letter-spacing:-.02em;max-width:18ch}
 .splash h2 span{color:var(--accent)}
 .splash .tiempo{width:min(260px,60vw);height:6px;border-radius:3px;background:var(--line);overflow:hidden}
-.splash .tiempo i{display:block;height:100%;width:100%;background:var(--accent);transform-origin:left;animation:cuenta 5s linear forwards}
+.splash .tiempo i{display:block;height:100%;width:100%;background:var(--accent);transform-origin:left;animation:cuenta 0.2s linear forwards}
 @keyframes cuenta{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 .datos{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
 .dato{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:6px;padding:20px}
@@ -119,6 +119,39 @@ details.rev-caso summary:focus-visible{outline:3px solid var(--accent);outline-o
 .caso-cuerpo a{color:inherit;font-weight:500}
 .caso-cuerpo .contenedor-imagenes{flex-wrap:wrap;gap:20px;margin:18px 0}
 .caso-cuerpo img{max-width:100%}
+
+/* ===== Investigación (temas) ===== */
+.tema-grupo{font-size:1.5rem;margin:40px 0 14px}
+.tema-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.tema-card{display:block;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:6px;padding:20px}
+.tema-card:hover{border-left-color:var(--ink)}
+.tema-card.urgente{border-left-color:var(--alert)}
+.tema-card h3{font-size:1.2rem;margin-bottom:8px}
+.tema-card p{margin:0;color:var(--muted);font-size:.97rem}
+.volver{display:inline-block;margin-bottom:22px;color:var(--muted);text-decoration:none;font-weight:500}
+.volver:hover{color:var(--ink)}
+.pagina.tema h1{max-width:22ch;margin-bottom:30px}
+.tema-cuerpo{max-width:70ch}
+.tema-cuerpo h3{font-size:1.45rem;margin:34px 0 10px;padding-top:18px;border-top:1px solid var(--line)}
+.tema-cuerpo p{margin:0 0 14px}
+.tema-cuerpo ul,.tema-cuerpo ol{padding-left:22px;margin:0 0 16px}
+.tema-cuerpo li{margin-bottom:9px}
+.tema-cuerpo li::marker{color:var(--accent);font-weight:700}
+.tema-cuerpo a{overflow-wrap:anywhere}
+.concl{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:6px;padding:20px 22px;margin:34px 0 0}
+.concl.nota{border-left-color:var(--alert)}
+.tema-cuerpo .concl h3{margin:0 0 8px;padding:0;border:0}
+.concl p:last-child{margin:0}
+.tabla-wrap{overflow-x:auto;margin:20px 0 26px;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+.tabla-wrap table{border-collapse:collapse;width:100%;min-width:560px;font-size:.96rem}
+.tabla-wrap th{text-align:left;font-family:"Bricolage Grotesque",system-ui,sans-serif;padding:12px 14px;border-bottom:2px solid var(--ink)}
+.tabla-wrap td{padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--muted)}
+.tabla-wrap td:first-child{color:var(--ink);font-weight:500}
+.tabla-wrap tr:last-child td{border-bottom:0}
+details.refs{margin-top:38px;border-top:1px solid var(--line);padding-top:14px;color:var(--muted);font-size:.92rem}
+details.refs summary{cursor:pointer;font-weight:500;color:var(--ink)}
+details.refs ul{margin-top:12px}
+details.refs li{overflow-wrap:anywhere}
 </style>
 </head>
 
@@ -138,6 +171,7 @@ details.rev-caso summary:focus-visible{outline:3px solid var(--accent);outline-o
 <a href="#inicio" data-v="inicio">Inicio</a>
 <a href="#mision-vision" data-v="mision-vision">Misión y visión</a>
 <a href="#riesgos" data-v="riesgos">Riesgos</a>
+<a href="#temas" data-v="temas">Información Importante</a>
 <a href="#consejos" data-v="consejos">Consejos</a>
 <a href="#sabias" data-v="sabias">¿Sabías qué?</a>
 </nav>
@@ -148,6 +182,7 @@ details.rev-caso summary:focus-visible{outline:3px solid var(--accent);outline-o
 <div class="hero-txt">
 <h1>Bienvenido a tu portal de ciberseguridad</h1>
 <p>Aquí encontrarás información clara sobre los riesgos digitales que enfrentamos como estudiantes y cómo protegerte. Navegar seguro empieza por conocer las amenazas.</p>
+<a class="btn" href="#temas">Da Click aquí para ver Información Sobre Ciberseguridad</a>
 
 
 
@@ -370,13 +405,456 @@ details.rev-caso summary:focus-visible{outline:3px solid var(--accent);outline-o
 
 
 
+<div class="vista" id="v-temas"><div class="wrap pagina">
+<h1>Temas Importantes</h1>
+<h2><strong>Da Click en cualquier recuadro para ver la Información</strong></h2>
+<p> <span style="visibility: hidden;">Texto en blanco para saltar un espacio</span></p>
+<p class="intro">Nueve temas de ciberseguridad explicados con calma. Elige uno para leerlo completo y consultar sus fuentes.</p>
+<h2 class="tema-grupo">Protege tus cuentas</h2>
+<div class="tema-grid">
+
+<a class="tema-card" href="#tema-contrasenas" target="_blank" rel="noopener noreferrer"> <h3>Contraseñas seguras y autenticación multifactor</h3><p>Cómo crear claves largas y únicas, usar un gestor y activar la verificación en varios pasos.</p></a>
+<a class="tema-card" href="#tema-phishing" target="_blank" rel="noopener noreferrer"><h3>Phishing e ingeniería social</h3><p>Los engaños que explotan la prisa, el miedo y la confianza, y cómo reconocerlos.</p></a>
+<a class="tema-card" href="#tema-credenciales" target="_blank" rel="noopener noreferrer"><h3>Robo de credenciales bancarias y ciberestafas financieras</h3><p>Cómo roban los datos de tu banco, qué señales avisan y qué hacer si ya ocurrió.</p></a>
+</div>
+<h2 class="tema-grupo">Cuida tus dispositivos y redes</h2>
+<div class="tema-grid">
+<a class="tema-card" href="#tema-malware" target="_blank" rel="noopener noreferrer"><h3>Malware y descargas seguras</h3><p>Tipos de software malicioso y cómo descargar programas y archivos sin riesgo.</p></a>
+<a class="tema-card" href="#tema-redes" target="_blank" rel="noopener noreferrer"><h3>Redes públicas</h3><p>Por qué una Wi-Fi abierta no es un lugar seguro y qué tipos existen.</p></a>
+</div>
+<h2 class="tema-grupo">Acoso y privacidad</h2>
+<div class="tema-grid">
+<a class="tema-card" href="#tema-ciberacoso" target="_blank" rel="noopener noreferrer"><h3>Ciberacoso o ciberbullying</h3><p>Agresiones repetidas por medios digitales: sus formas y por qué importan en la informática.</p></a>
+<a class="tema-card" href="#tema-doxxeo" target="_blank" rel="noopener noreferrer"><h3>Doxxeo</h3><p>Publicar datos personales de alguien sin su permiso, y las tres formas en que se hace.</p></a>
+<a class="tema-card" href="#tema-stalkeo" target="_blank" rel="noopener noreferrer"><h3>Stalkeo o acoso digital</h3><p>Vigilancia y control digital repetido: cómo reconocerlo y cómo actuar.</p></a>
+</div>
+<h2 class="tema-grupo">Si ya te pasó</h2>
+<div class="tema-grid">
+<a class="tema-card urgente" href="#tema-quehacer"><h3>Qué hacer si sufres un problema de ciberseguridad</h3><p>Una guía paso a paso ante virus, cuentas robadas, estafas o filtraciones.</p></a>
+</div>
+</div></div>
+
+<div class="vista" id="v-tema-contrasenas"><div class="wrap pagina tema">
+<a class="volver" href="#temas">← Todos los temas</a>
+<h1>Contraseñas seguras y autenticación multifactor</h1>
+<div class="tema-cuerpo">
+<p>Las <strong>contraseñas seguras</strong> y la <strong>autenticación multifactor (MFA)</strong> son dos capas complementarias de protección. La contraseña dificulta que alguien acceda a una cuenta; la MFA añade una segunda verificación, de modo que robar o adivinar la contraseña normalmente no es suficiente para ingresar.</p>
+<h3>Contraseñas seguras</h3>
+<p>Una contraseña segura debe ser <strong>larga, única y difícil de adivinar</strong>. CISA recomienda usar al menos 16 caracteres, preferiblemente generados aleatoriamente o mediante una frase de contraseña formada por varias palabras no relacionadas.</p>
+<ul>
+<li>Longitud: Usar al menos 16 caracteres; una mayor longitud aumenta la resistencia.</li>
+<li>Unicidad: No reutilizar la misma contraseña en distintas cuentas.</li>
+<li>Complejidad: Combinar mayúsculas, minúsculas, números y símbolos, o usar una frase de contraseña aleatoria.</li>
+<li>Almacenamiento: Emplear un gestor de contraseñas para crear y guardar credenciales únicas.</li>
+<li>Actualización: Cambiar de inmediato una contraseña si hay indicios de filtración o acceso no autorizado.</li>
+</ul>
+<p>Evita contraseñas predecibles como “123456”, “contraseña123”, fechas de nacimiento, nombres de mascotas o secuencias del teclado. NIST recomienda que los sistemas permitan contraseñas de hasta al menos 64 caracteres y que las contraseñas se almacenen cifradas mediante <em>hash</em> y <em>salt</em>, no en texto plano.</p>
+<h3>Gestores de contraseñas</h3>
+<p>Un <strong>gestor de contraseñas</strong> guarda credenciales cifradas y puede generar claves aleatorias para cada servicio. Esto reduce la reutilización de contraseñas y evita tener que memorizar decenas de credenciales; la contraseña maestra del gestor debe ser especialmente larga, única y protegida con MFA.</p>
+<p>Para usarlo de forma segura:</p>
+<ul>
+<li>Activa MFA en el propio gestor.</li>
+<li>No compartas la bóveda ni la contraseña maestra.</li>
+<li>Mantén actualizada la aplicación y el sistema operativo.</li>
+<li>Protege el correo y teléfono de recuperación, pues pueden permitir restablecer el acceso a otras cuentas.</li>
+</ul>
+<h3>Qué es la MFA</h3>
+<p>La <strong>autenticación multifactor</strong> requiere presentar dos o más factores para verificar la identidad: por ejemplo, algo que sabes (una contraseña) y algo que tienes (un teléfono, una llave física o una aplicación). CISA la define como un enfoque de seguridad por capas que exige combinar dos o más credenciales al iniciar sesión.</p>
+<p>La MFA es especialmente importante en correo electrónico, redes sociales, cuentas bancarias, cuentas médicas y otros sistemas que contienen información personal o financiera.</p>
+<p>CISA recomienda usar la opción de MFA más fuerte disponible y señala que la MFA resistente al phishing es preferible cuando sea posible. Las llaves FIDO y las <em>passkeys</em> emplean criptografía de clave pública y verifican el sitio legítimo, lo que reduce el riesgo de que un atacante capture credenciales mediante un sitio falso.</p>
+<h3>MFA resistente al phishing</h3>
+<p>No todos los métodos ofrecen la misma seguridad. Los códigos por SMS son mejores que no usar MFA, pero pueden ser interceptados mediante fraude de SIM o utilizados en engaños; las llaves físicas y las <em>passkeys</em> son opciones más resistentes porque validan el dominio real del servicio.</p>
+<p>Para mejorar la protección:</p>
+<ul>
+<li>Activa MFA primero en el correo principal, banca, redes sociales y servicios con datos sensibles.</li>
+<li>Usa una llave de seguridad o <em>passkey</em> cuando el servicio lo permita.</li>
+<li>Si no está disponible, usa una aplicación autenticadora antes que SMS.</li>
+<li>Nunca compartas códigos de verificación, ni siquiera con alguien que diga ser del banco, soporte técnico o tu empresa.</li>
+<li>Desconfía de solicitudes urgentes para aprobar un inicio de sesión que no iniciaste.</li>
+<li>Revisa y revoca sesiones o dispositivos desconocidos en la configuración de seguridad.</li>
+</ul>
+<h3>Buenas prácticas</h3>
+<ul>
+<li>Usa una contraseña única para cada cuenta.</li>
+<li>Guarda las credenciales en un gestor de contraseñas.</li>
+<li>Habilita MFA en todas las cuentas importantes.</li>
+<li>No envíes contraseñas por mensajes, correo electrónico ni llamadas.</li>
+<li>Mantén actualizados el sistema operativo, navegador, gestor de contraseñas y aplicaciones de autenticación.</li>
+<li>En organizaciones, exige contraseñas únicas y MFA para cuentas críticas, administrativas y de acceso remoto.</li>
+</ul>
+<div class="concl">
+<h3>Conclusión</h3>
+<p>Una contraseña fuerte es la primera barrera, pero la autenticación multifactor reduce drásticamente el impacto de una contraseña filtrada o robada. La combinación de contraseñas largas y únicas, un gestor de contraseñas y MFA (idealmente con llaves FIDO o <em>passkeys</em>) constituye una de las defensas más efectivas para cuentas personales y organizacionales.</p>
+</div>
+<details class="refs"><summary>Referencias y fuentes</summary><ul><li>Shikiar, A. (marzo del 2025). FIDO Alliance Overview. <em>Fido Alliance.</em> Recuperado de: <a target="_blank" rel="noopener noreferrer" href="https://fidoalliance.org/wp-content/uploads/2026/01/FIDO-Membership-Overview.pdf">https://fidoalliance.org/wp-content/uploads/2026/01/FIDO-Membership-Overview.pdf</a></li>
+<li>Use Strong Passwords. (s.f). America’s Cyber Defense Agency. Recuperado de: <a target="_blank" rel="noopener noreferrer" href="https://www.cisa.gov/secure-our-world/use-strong-passwords">https://www.cisa.gov/secure-our-world/use-strong-passwords</a></li>
+<li>Why a Strong Password isn’t Enough: Your Guide to Multifactor Authentication. (s.f). America’s Cyber Defense Agency. Recuperado de: <a target="_blank" rel="noopener noreferrer" href="https://www.cisa.gov/resources-tools/training/why-strong-password-isnt-enough-your-guide-multifactor-authentication">https://www.cisa.gov/resources-tools/training/why-strong-password-isnt-enough-your-guide-multifactor-authentication</a></li>
+<li>Multifactor Authentication. (s.f). America’s Cyber Defense Agency. Recuperado de: <a target="_blank" rel="noopener noreferrer" href="https://www.cisa.gov/topics/cybersecurity-best-practices/multifactor-authentication">https://www.cisa.gov/topics/cybersecurity-best-practices/multifactor-authentication</a></li>
+<li>Require Strong Passwords. (s.f). America’s Cyber Defense Agency. Recuperado de: <a target="_blank" rel="noopener noreferrer" href="https://www.cisa.gov/audiences/small-and-medium-businesses/secure-your-business/require-strong-passwords">https://www.cisa.gov/audiences/small-and-medium-businesses/secure-your-business/require-strong-passwords</a></li></ul></details>
+</div>
+</div></div>
+
+<div class="vista" id="v-tema-phishing"><div class="wrap pagina tema">
+<a class="volver" href="#temas">← Todos los temas</a>
+<h1>Phishing e ingeniería social</h1>
+<div class="tema-cuerpo">
+<p>El phishing es una forma de ingeniería social en la que un atacante se hace pasar por una persona, empresa o institución confiable para inducir a la víctima a entregar datos sensibles, pagar dinero, descargar malware o realizar otra acción perjudicial. Su objetivo principal no es vulnerar directamente la tecnología, sino explotar la confianza, la prisa, el miedo o la curiosidad de las personas.</p>
+<h3>Ingeniería social</h3>
+<p>La ingeniería social es el conjunto de técnicas de manipulación psicológica que buscan que una persona revele información confidencial o ejecute una acción insegura. Los atacantes suelen investigar previamente a su objetivo: hábitos, relaciones laborales, redes sociales, proveedores o procedimientos internos para hacer el engaño más creíble.</p>
+<p>Las emociones más aprovechadas son:</p>
+<ul>
+<li>Urgencia: “Tu cuenta será bloqueada hoy”.</li>
+<li>Miedo: “Se detectó actividad fraudulenta; paga la multa ahora”.</li>
+<li>Autoridad: mensajes que aparentan venir de un jefe, banco, entidad gubernamental o soporte técnico.</li>
+<li>Confianza y familiaridad: suplantación de colegas, proveedores o marcas conocidas.</li>
+<li>Curiosidad o codicia: premios, reembolsos, ofertas exclusivas o inversiones supuestamente rentables.</li>
+</ul>
+<h3>Qué es el phishing</h3>
+<p>El phishing utiliza correos electrónicos, mensajes de texto, llamadas, redes sociales, códigos QR o sitios web falsos que imitan a una entidad legítima. La víctima recibe un “anzuelo”, por ejemplo, un aviso de factura, restablecimiento de contraseña o paquete en retención— y es dirigida a ingresar credenciales en un sitio fraudulento o a abrir un archivo malicioso.</p>
+<p>Un ejemplo típico: un correo que dice provenir de un banco informa un “cargo sospechoso” y solicita verificar la cuenta mediante un enlace. Al hacerlo, la víctima llega a una página que copia el diseño real del banco y captura usuario, contraseña y códigos de verificación.</p>
+<p>Tipos principales de phishing:</p>
+<div class="tabla-wrap"><table><thead><tr><th>Tipo</th><th>Canal</th><th>Ejemplo</th></tr></thead><tbody>
+<tr><td>Phishing masivo</td><td>Correo electrónico</td><td>Mensaje falso de una tienda que pide “confirmar” un pedido</td></tr>
+<tr><td>Spear phishing</td><td>Correo dirigido</td><td>Un atacante investiga a un empleado y se hace pasar por su jefe para pedir una transferencia</td></tr>
+<tr><td>Whaling</td><td>Correo dirigido a altos cargos</td><td>Fraude dirigido a un director financiero o ejecutivo</td></tr>
+<tr><td>BEC</td><td>Correo corporativo</td><td>Suplantación de un CEO o proveedor para solicitar pagos fraudulentos</td></tr>
+<tr><td>Smishing</td><td>SMS</td><td>SMS que imita a una paquetería y pide pagar una “tarifa de entrega”</td></tr>
+<tr><td>Vishing</td><td>Llamada telefónica</td><td>Llamada que simula al banco y solicita códigos o datos de tarjeta</td></tr>
+<tr><td>Quishing</td><td>Código QR</td><td>QR alterado en un estacionamiento que lleva a una página de robo de pagos</td></tr>
+<tr><td>Phishing en redes sociales</td><td>Mensajería social</td><td>Cuenta falsa que pide iniciar sesión para “recuperar” un premio</td></tr>
+</tbody></table></div>
+<p>El spear phishing es especialmente peligroso porque el atacante personaliza el mensaje con información real del objetivo, aumentando la apariencia de legitimidad. El BEC puede causar pérdidas económicas elevadas al inducir transferencias bancarias o envío de información corporativa.</p>
+<h3>Señales de alerta</h3>
+<p>Un mensaje potencialmente fraudulento suele presentar una o varias de estas características:</p>
+<ul>
+<li>Urgencia, amenazas o consecuencias poco realistas.</li>
+<li>Solicitud no esperada de contraseñas, PIN, códigos de verificación, datos bancarios o pagos.</li>
+<li>Enlaces que no coinciden con el dominio oficial de la organización.</li>
+<li>Archivos adjuntos inesperados, especialmente ejecutables o documentos con macros.</li>
+<li>Errores de redacción, aunque la IA ha hecho que muchos mensajes actuales sean más pulidos.</li>
+<li>Remitente o dominio ligeramente alterado, como “rnicrosoft” en lugar de “microsoft”.</li>
+<li>Mensajes genéricos que no incluyen detalles verificables de una cuenta o transacción.</li>
+</ul>
+<h3>Prevención</h3>
+<p>La defensa más eficaz combina educación, verificación humana y controles técnicos.</p>
+<ul>
+<li>No hacer clic en enlaces ni abrir adjuntos de mensajes inesperados; escribir manualmente la dirección oficial en el navegador.</li>
+<li>Verificar solicitudes de dinero o datos por un canal independiente, como llamar al número oficial de la entidad.</li>
+<li>Activar la autenticación multifactor (MFA), preferiblemente con métodos resistentes al phishing, como llaves de seguridad.</li>
+<li>Usar gestor de contraseñas y contraseñas únicas para cada servicio.</li>
+<li>Mantener actualizados el sistema operativo, navegador, antivirus y aplicaciones.</li>
+<li>Reportar de inmediato correos, SMS o llamadas sospechosas al área de seguridad o al proveedor afectado.</li>
+</ul>
+<p>En organizaciones, se recomiendan filtros de correo, antivirus/EDR, filtros web, políticas que exigen doble aprobación para pagos y capacitación periódica de los empleados. La MFA reduce el riesgo de que una contraseña robada sea suficiente para tomar control de una cuenta.</p>
+<h3>Qué hacer si caíste</h3>
+<ol type="1">
+<li><strong>Cambia de inmediato</strong> la contraseña de la cuenta comprometida y de cualquier otra cuenta que use la misma clave.</li>
+<li><strong>Contacta al banco</strong> si compartiste datos de tarjeta, cuentas o códigos; solicita bloqueo o medidas de protección.</li>
+<li><strong>Escanea el dispositivo</strong> con antivirus si abriste un archivo o instalaste algo sospechoso.</li>
+<li><strong>Revoca sesiones y accesos</strong> desconocidos, especialmente en correo, redes sociales y servicios financieros.</li>
+<li><strong>Conserva evidencia</strong> —capturas, remitente, enlaces y horarios— y reporta el incidente a la entidad suplantada o a las autoridades competentes.</li>
+<li><strong>Avisa a contactos</strong> si tu cuenta fue usada para enviar mensajes fraudulentos.</li>
+</ol>
+<div class="concl">
+<h3>Conclusión</h3>
+<p>El phishing demuestra que la ciberseguridad no depende solo de contraseñas o software: el factor humano es un objetivo central. Reconocer la manipulación, verificar por canales oficiales y aplicar MFA son las medidas prácticas más importantes para reducir el riesgo.</p>
+</div>
+<details class="refs"><summary>Referencias y fuentes</summary><ul><li>Aprovechar la economía de confianza: el fraude de la ingeniería social. (29 de enero del 2024). <em>Microsoft.</em> Recuperado de: <a target="_blank" rel="noopener noreferrer" href="https://www.microsoft.com/es-co/security/security-insider/threat-landscape/feeding-from-the-trust-economy-social-engineering-fraud">https://www.microsoft.com/es-co/security/security-insider/threat-landscape/feeding-from-the-trust-economy-social-engineering-fraud</a></li>
+<li>Kosinski, M. (s.f). ¿Qué es el phishing? <em>IBM</em>. Recuperado de: <a target="_blank" rel="noopener noreferrer" href="https://www.ibm.com/mx-es/think/topics/phishing">https://www.ibm.com/mx-es/think/topics/phishing</a></li>
+<li>Ciberseguridad: ingeniería social. (5 de febrero del 2025<em>). Consejo Europeo Consejo de la Unión Europea</em>. Recuperado de: <a target="_blank" rel="noopener noreferrer" href="https://www.consilium.europa.eu/es/policies/cybersecurity-social-engineering/">https://www.consilium.europa.eu/es/policies/cybersecurity-social-engineering/</a></li></ul></details>
+</div>
+</div></div>
+
+<div class="vista" id="v-tema-credenciales"><div class="wrap pagina tema">
+<a class="volver" href="#temas">← Todos los temas</a>
+<h1>Robo de credenciales bancarias y ciberestafas financieras</h1>
+<div class="tema-cuerpo">
+<p>El robo de credenciales bancarias ocurre cuando una persona obtiene datos como usuario, contraseña, PIN, códigos de verificación, número de tarjeta o información de cuenta para acceder a dinero o servicios financieros sin autorización. Los atacantes pueden usar esa información para hacer transferencias, compras, abrir cuentas fraudulentas o suplantar la identidad de la víctima.</p>
+<h3>Cómo ocurren las estafas</h3>
+<ul>
+<li><strong>Phishing:</strong> correos, mensajes o páginas falsas que imitan a un banco, tienda o servicio oficial para pedir contraseñas, códigos o datos de tarjeta. La FDIC advierte que las organizaciones legítimas no solicitan información sensible por canales no seguros.</li>
+<li><strong>Smishing y vishing:</strong> estafas por SMS o llamadas telefónicas en las que el delincuente se hace pasar por el banco, una empresa o una autoridad. La recomendación es no usar los datos de contacto incluidos en el mensaje, sino llamar directamente al banco mediante el número de la tarjeta o el sitio oficial.</li>
+<li><strong>Malware bancario:</strong> programas maliciosos que pueden instalarse al abrir archivos o enlaces engañosos. Pueden robar credenciales de banca en línea, números de tarjetas y PIN, y luego realizar transacciones fraudulentas.</li>
+
+<li><strong>Ingeniería social:</strong> el estafador manipula emocionalmente a la víctima, por ejemplo, con una supuesta urgencia, una inversión garantizada, un premio, un romance en línea o una supuesta emergencia familiar, para que entregue dinero o información.</li>
+<li><strong>Robo de identidad financiera:</strong> uso indebido de datos personales para realizar cargos, retirar fondos, abrir tarjetas o solicitar préstamos a nombre de otra persona. Esto puede causar pérdidas económicas y dañar el historial crediticio.</li>
+</ul>
+<h3>Señales de alerta</h3>
+<ul>
+<li>Mensajes que exigen actuar “de inmediato” o amenazan con bloquear una cuenta.</li>
+<li>Solicitudes de códigos de verificación, contraseñas, PIN o acceso remoto al celular o computadora.</li>
+<li>Enlaces con direcciones parecidas, pero no idénticas, a las del banco o comercio.</li>
+<li>Ofertas de inversión con ganancias seguras, altas y rápidas.</li>
+<li>Movimientos, cargos, retiros o transferencias que no reconoces.</li>
+<li>Inicios de sesión desde dispositivos o lugares desconocidos.</li>
+</ul>
+<h3>Qué hacer si ya ocurrió</h3>
+<ol type="1">
+<li><strong>Contacta de inmediato al banco:</strong> para bloquear tarjetas, suspender accesos y reportar movimientos sospechosos; si la aplicación lo permite, bloquear las tarjetas desde el celular, pero igualmente llama al banco.</li>
+<li><strong>Cambia las contraseñas:</strong> del banco, correo electrónico y otras cuentas que usen la misma clave; utiliza contraseñas largas, únicas y activa la autenticación multifactor.</li>
+<li><strong>Desconecta el dispositivo:</strong> de internet si hay sospecha de malware, para evitar que reciba órdenes remotas o propague la amenaza, se ejecuta un análisis completo con antivirus actualizado.</li>
+<li><strong>Revisar los estados de la cuenta y movimientos:</strong> de todas las tarjetas y cuentas; reporta cualquier cargo no autorizado lo antes posible</li>
+<li><strong>Conserva evidencias:</strong> capturas de pantalla, correos, SMS, enlaces, números telefónicos, comprobantes y horarios. Esto facilita la denuncia y la investigación.</li>
+<li><strong>Denuncia ante las autoridades competentes:</strong> de localidad, especialmente si hubo transferencias, suplantación de identidad o amenazas.</li>
+<li><strong>Si hubo robo de identidad:</strong> se considera congelar o bloquear el crédito en las agencias correspondientes para limitar la apertura de nuevas cuentas a tu nombre.</li>
+</ol>
+<h3>Prevención</h3>
+<ul>
+<li>No compartir contraseñas, PIN, códigos de verificación ni datos de tarjeta por mensaje, llamada o correo</li>
+<li>Verificar siempre el remitente y escribir la dirección del banco manualmente; no usar enlaces de mensajes sospechosos.</li>
+<li>Usa contraseñas diferentes para cada cuenta y un gestor de contraseñas.</li>
+<li>Activa la autenticación multifactor, especialmente en banca, correo y redes sociales.</li>
+<li>Mantén el sistema operativo, navegador y antivirus actualizados.</li>
+<li>Revisar mensualmente los estados de cuenta y reporta discrepancias de inmediato.</li>
+</ul>
+<details class="refs"><summary>Referencias y fuentes</summary><ul><li>FDIC — <em>Proteja sus finanzas y su identidad en línea</em>: <a target="_blank" rel="noopener noreferrer" href="https://www.fdic.gov/consumer-resource-center/2025-10/proteja-sus-finanzas-y-su-identidad-en-linea">https://www.fdic.gov/consumer-resource-center/2025-10/proteja-sus-finanzas-y-su-identidad-en-lineafdic</a></li>
+<li>FDIC — <em>Estafas de suplantación de identidad bancaria y bancos falsos</em>: <a target="_blank" rel="noopener noreferrer" href="https://www.fdic.gov/consumer-resource-center/2025-06/estafas-de-suplantacion-de-identidad-bancaria-y-bancos-falsos">https://www.fdic.gov/consumer-resource-center/2025-06/estafas-de-suplantacion-de-identidad-bancaria-y-bancos-falsos</a></li>
+<li>FDIC — <em>Estafadores y bancos falsos</em>: <a target="_blank" rel="noopener noreferrer" href="https://www.fdic.gov/consumer-resource-center/2023-10/estafadores-y-bancos-falsos">https://www.fdic.gov/consumer-resource-center/2023-10/estafadores-y-bancos-falsos</a></li>
+<li>FDIC — <em>Evite el robo de identidad</em>: <a target="_blank" rel="noopener noreferrer" href="https://www.fdic.gov/system/files/2024-08/curso-basico-de-banca-evite-el-robo-de-identidad.pdf">https://www.fdic.gov/system/files/2024-08/curso-basico-de-banca-evite-el-robo-de-identidad.pdf</a></li>
+<li>INCIBE — <em>¿Cómo actuar en caso de resultar víctima de malware o una amenaza?</em>: <a target="_blank" rel="noopener noreferrer" href="https://www.incibe.es/node/494011">https://www.incibe.es/node/494011</a></li>
+<li>INCIBE — <em>Robo de cuentas</em>: <a target="_blank" rel="noopener noreferrer" href="https://www.incibe.es/ciudadania/tematicas/virus-amenazas/robo-de-cuentas">https://www.incibe.es/ciudadania/tematicas/virus-amenazas/robo-de-cuentas</a></li>
+<li>INCIBE — <em>Me robaron la cuenta, ¿qué hago?</em>: <a target="_blank" rel="noopener noreferrer" href="https://www.incibe.es/ciudadania/blog/me-robaron-la-cuenta-que-hago">https://www.incibe.es/ciudadania/blog/me-robaron-la-cuenta-que-hago</a></li>
+<li>Generalitat de Catalunya — <em>¿Qué hago si he sufrido una ciberestafa?</em>: <a target="_blank" rel="noopener noreferrer" href="https://ciberseguretat.gencat.cat/es/ciutadania/frau-i-suplantacio/que-faig-si-he-patit-una-ciberestafa">https://ciberseguretat.gencat.cat/es/ciutadania/frau-i-suplantacio/que-faig-si-he-patit-una-ciberestafa</a></li>
+<li>ASFI Bolivia — <em>Ciberdelincuencia</em>: <a target="_blank" rel="noopener noreferrer" href="https://www.asfi.gob.bo/sites/default/files/2025-09/5.%20CIBERDELINCUENCIA.pdf">https://www.asfi.gob.bo/sites/default/files/2025-09/5.%20CIBERDELINCUENCIA.pdf</a></li></ul></details>
+</div>
+</div></div>
+
+<div class="vista" id="v-tema-malware"><div class="wrap pagina tema">
+<a class="volver" href="#temas">← Todos los temas</a>
+<h1>Malware y descargas seguras</h1>
+<div class="tema-cuerpo">
+<p>El malware (abreviatura de <em>malicious software</em> o software malicioso) es cualquier programa diseñado para dañar un dispositivo, robar información, controlar el sistema o extorsionar al usuario sin su conocimiento o autorización. Las descargas seguras son prácticas que reducen la probabilidad de instalar malware al obtener aplicaciones y archivos únicamente de fuentes verificadas.</p>
+<p>El malware puede llegar mediante archivos adjuntos, enlaces de phishing, aplicaciones falsas, memorias USB infectadas, anuncios maliciosos o instalaciones incluidas en programas gratuitos. Una vez instalado, puede robar credenciales, cifrar archivos, mostrar publicidad, espiar la actividad o convertir el equipo en parte de una red de dispositivos controlados por atacantes.</p>
+<div class="tabla-wrap"><table><thead><tr><th>Tipo</th><th>Función principal</th><th>Ejemplo de riesgo</th></tr></thead><tbody>
+<tr><td>Virus</td><td>Se adjunta a archivos y necesita acción del usuario para propagarse</td><td>Corromper documentos o programas</td></tr>
+<tr><td>Gusano (<i>worm</i>)</td><td>Se replica y se propaga automáticamente entre dispositivos</td><td>Infectar una red sin interacción humana</td></tr>
+<tr><td>Troyano</td><td>Se disfraza de software útil o legítimo</td><td>Abrir una puerta trasera para el atacante</td></tr>
+<tr><td>Ransomware</td><td>Cifra archivos o bloquea el sistema y exige rescate</td><td>Perder acceso a fotos, documentos o servidores</td></tr>
+<tr><td>Spyware</td><td>Recopila información sin consentimiento</td><td>Robar contraseñas, mensajes o datos bancarios</td></tr>
+<tr><td>Adware</td><td>Muestra publicidad no deseada o engañosa</td><td>Redirigir a sitios peligrosos</td></tr>
+<tr><td>Keylogger</td><td>Registra las teclas pulsadas</td><td>Capturar contraseñas y mensajes</td></tr>
+<tr><td>Rootkit</td><td>Se oculta y obtiene privilegios profundos en el sistema</td><td>Permitir control remoto persistente</td></tr>
+<tr><td>Botnet</td><td>Controla equipos infectados de forma coordinada</td><td>Participar en ataques masivos</td></tr>
+<tr><td>Scareware</td><td>Muestra alertas falsas de infección</td><td>Inducir a instalar un “antivirus” falso</td></tr>
+</tbody></table></div>
+<p>No todo malware es idéntico: algunos tipos buscan dinero, otros información personal y otros acceso remoto a sistemas. Por ello, la prevención debe combinar descargas seguras, actualizaciones, antivirus y buenas prácticas de uso.</p>
+<p>El ransomware es especialmente grave porque puede cifrar información personal o empresarial y exigir un pago para restaurarla. Pagar no garantiza la recuperación de los datos, por lo que la respuesta debe priorizar copias de seguridad, aislamiento del equipo y reporte del incidente.</p>
+<h3>Cómo entra el malware</h3>
+<p>Las vías de infección más frecuentes son:</p>
+<ul>
+<li>Descargar programas, juegos, “cracks”, modificaciones o archivos de sitios no oficiales.</li>
+<li>Abrir adjuntos o enlaces recibidos por correo, SMS o redes sociales.</li>
+<li>Instalar aplicaciones fuera de las tiendas oficiales de cada sistema operativo.</li>
+<li>Conectar memorias USB, discos externos o tarjetas SD de origen desconocido.</li>
+<li>Ignorar actualizaciones de sistema, navegador y aplicaciones.</li>
+<li>Aceptar instaladores que incluyen barras de herramientas, buscadores o programas adicionales sin revisar las opciones.</li>
+</ul>
+<h3>Descargas seguras</h3>
+<p>Una descarga segura comienza antes de hacer clic: hay que comprobar la fuente, el archivo y los permisos solicitados.</p>
+<ul>
+<li><strong>Usa sitios oficiales:</strong> descarga software desde la página del desarrollador o distribuidor legítimo.</li>
+<li><strong>Prioriza tiendas oficiales:</strong> en móviles, utiliza Google Play, App Store o la tienda oficial del fabricante cuando esté disponible</li>
+
+<li><strong>Evita “cracks”, activadores y versiones piratas:</strong> suelen ser un vector común de troyanos, keyloggers y ransomware.</li>
+<li><strong>Verifica el nombre del sitio:</strong> revisa el dominio completo, no solo el logotipo; los ciberdelincuentes usan direcciones parecidas a las oficiales.</li>
+<li><strong>Comprueba reseñas y reputación:</strong> busca opiniones independientes, número de descargas, desarrollador y fecha de actualización.</li>
+<li><strong>Revisa el archivo antes de abrirlo:</strong> analiza descargas y archivos recibidos con antivirus actualizado, incluso si provienen de un contacto conocido.</li>
+<li><strong>Lee el instalador:</strong> elige instalación personalizada cuando esté disponible y desmarca complementos no deseados.</li>
+<li><strong>Confirma la firma o hash cuando aplique:</strong> en software profesional, verifica que el instalador esté firmado por el editor o coincida con el hash publicado oficialmente.</li>
+</ul>
+<h3>Protección del dispositivo</h3>
+<p>Mantén activo y actualizado un antivirus o solución de seguridad, ya que las definiciones actualizadas permiten detectar amenazas conocidas. También es fundamental instalar las actualizaciones del sistema operativo, navegador y aplicaciones, porque corrigen vulnerabilidades que el malware puede aprovechar.</p>
+<p>Otras medidas recomendadas:</p>
+<ul>
+<li>Activar la autenticación multifactor en cuentas importantes.</li>
+<li>Usar contraseñas únicas y un gestor de contraseñas.</li>
+<li>Realizar copias de seguridad periódicas, preferiblemente en más de un lugar y con una copia desconectada.</li>
+<li>No otorgar permisos innecesarios a aplicaciones, como acceso a contactos, micrófono, ubicación o archivos.</li>
+<li>Desconfiar de alertas que afirman que el equipo está infectado y presionan para descargar una herramienta inmediatamente.</li>
+</ul>
+<h3>Si sospechas una infección</h3>
+<p>Si descargaste o ejecutaste un archivo sospechoso, desconecta el dispositivo de internet si es posible, ejecuta un análisis completo con antivirus actualizado y no introduzcas contraseñas ni datos bancarios hasta confirmar que el equipo está limpio. Si el malware cifró archivos o solicitó un rescate, no pagues; busca apoyo técnico especializado y reporta el incidente a las autoridades o al equipo de seguridad correspondiente.</p>
+<div class="concl">
+<h3>Conclusión</h3>
+<p>El malware aprovecha tanto fallos técnicos como errores humanos, y las descargas inseguras son una de sus principales puertas de entrada. Descargar solo de fuentes oficiales, analizar archivos antes de abrirlos, mantener el software actualizado y conservar copias de seguridad son las defensas más efectivas.</p>
+</div>
+<details class="refs"><summary>Referencias y fuentes</summary><ul><li>¿Qué es el malware? (s.f). <em>IBM</em>. Recuperado de: <a target="_blank" rel="noopener noreferrer" href="https://www.ibm.com/mx-es/think/topics/malware">https://www.ibm.com/mx-es/think/topics/malware</a></li>
+<li>¿Qué es un ciberataque?(s.f). <em>IBM.</em> Recuperado de: <a target="_blank" rel="noopener noreferrer" href="https://www.ibm.com/mx-es/think/topics/cyber-attack">https://www.ibm.com/mx-es/think/topics/cyber-attack</a></li></ul></details>
+</div>
+</div></div>
+
+<div class="vista" id="v-tema-redes"><div class="wrap pagina tema">
+<a class="volver" href="#temas">← Todos los temas</a>
+<h1>Redes públicas</h1>
+<div class="tema-cuerpo">
+<h3>Definición</h3>
+<p>Una red pública son redes inalámbricas de un área local, son abiertas o de acceso masivo dispuestas en espacio públicos ya sea en la calle en plazas o comercios, esto para permitir la conectividad a internet sin requerir una contraseña privada que el usuario ponga</p>
+<h3>Importancia en la informática</h3>
+<p>Estas tienen múltiples importancia de las cuales destacan</p>
+<ul>
+<li>El facilitar el acceso continuo a servicios en la nube, en la educación y el trabajo remoto fuera de redes conocidas como las redes corporativas o del hogar</li>
+<li>El permitir la interconexión de dispositivos móviles, sensores urbanos y sistemas de información en espacios compartidos</li>
+</ul>
+<h3>Tipos</h3>
+<p>Tenemos diversas redes públicas no simplemente una y esta es una clasificación de estas</p>
+<ul>
+<li><strong>Redes abiertas sin cifrado:</strong> Permite conectarse sin clave ni autenticación previa</li>
+<li><strong>Redes con portal cautivo:</strong> Redirigen al usuario a una página web inicial para aceptar algunos términos y condiciones y registrar datos para así ingresar a la red, estas se ven mayormente en los centros comerciales</li>
+<li><strong>Redes públicas con autenticación:</strong> Estas emplean credenciales compartidas pero a menudo mantienen un canal inalámbrico vulnerable a accesos falsos</li>
+</ul>
+<div class="concl">
+<h3>Conclusiones</h3>
+<p>Como conclusiones tenemos que las redes públicas representan una infraestructura indispensable para la conectividad y movilidad digital sin embargo constituyen un entorno inseguro debido a la naturaleza abierta y compartida por los usuarios, en la informativa demuestra que existen distintas herramientas de protección frente a puntos de acceso falsos</p>
+</div>
+</div>
+</div></div>
+
+<div class="vista" id="v-tema-ciberacoso"><div class="wrap pagina tema">
+<a class="volver" href="#temas">← Todos los temas</a>
+<h1>Ciberacoso o ciberbullying</h1>
+<div class="tema-cuerpo">
+<h3>Definición</h3>
+<p>El ciberacoso se puede definir como una conducta agresiva intencional y repetitiva ejercida por un individuo o un grupo sociales, esto mediante herramientas tecnológicas digitales los cuales pueden ser redes sociales, mensajerías , correos o teléfonos móviles, aquí la víctima enfrenta dificultades para defenderse caracterizada con frecuencia por el anonimato o poder digital</p>
+<h3>Importancia en la informática</h3>
+<p>Este sinceramente se me hace un tema sumamente importante para la informática por eso mi equipo y yo nos encargamos de decir algunas de las más importantes</p>
+<ul>
+<li>La importancia a a es en la moderación del contenido, impulsar diseños de sistema de detección de lenguaje abusivo y el reporte de usuarios que ejercían dicho lenguaje así como controles y políticas para estas</li>
+<li>Interacción de, humano con la computadora en un hecho ético digital lo que permitirá estudiar distintos temas como el anonimato, la asincrónica y la desconexión moral que alteren el comportamiento social</li>
+</ul>
+<h3>Tipos</h3>
+<p>Existen una inmensa cantidad de ciberacosos pero los más comunes o los que más suenan son los siguientes:</p>
+<ul>
+<li><strong>Ciberhostigamiento:</strong> Es el constante envío de mensajes ofensivos, insultos o amenazas a través de canales digitales</li>
+<li><strong>Exclusión digital:</strong> Aislamiento deliberado de una persona de grupos o comunidades en espacios online</li>
+<li><strong>Sextorsión y divulgación no consentida:</strong> Amenazas de difundir imágenes o información íntima privada para obtener un beneficio ya sea material económico o adicional</li>
+</ul>
+<div class="concl">
+<h3>Conclusión</h3>
+<p>El ciberacoso es algo muy grave que empieza en un entorno digital y puede llegar a convertirse en un problema psicológico o socio técnico de alto impacto esto se debe al alcance masivo de herramientas digitales que trasciende en conductas agresivas y prolonga el daño, psicológico sobre las víctimas, para la informática este fenómeno exige diseñar diversos mecanismos de moderación detección de abusos así como protección y bienestar del usuario</p>
+</div>
+</div>
+</div></div>
+
+<div class="vista" id="v-tema-doxxeo"><div class="wrap pagina tema">
+<a class="volver" href="#temas">← Todos los temas</a>
+<h1>Doxxeo</h1>
+<div class="tema-cuerpo">
+<h3>Definición</h3>
+<p>El doxxeo es derivado de dropping documents que es el soltar documentos y consiste en una recopilación, agregación y publicación intencional y no consentida en internet de información personal algunos ejemplos son el nombre completo, dirección, correo o número telefónico entre otros esto generalmente con fines de intimidación, castigo, vigilancia digital o exposición pública</p>
+<h3>Importancia en la informática</h3>
+<ul>
+<li>Una es el modelado de amenazas socio técnicas que muestran que los incidentes de seguridad no solo involucran vulnerabilidades sino también difusión viral entre otros</li>
+<li>La motivación de detección de datos personales sensibles en foros repositorios de textos y redes sociales así como el diseño de plataformas como la que queremos hacer en nuestro proyecto</li>
+</ul>
+<h3>Tipos</h3>
+<p>Según la clasificación académicas como la tipología Douglas 2026 y revisiones posteriores sobre doxxing son:</p>
+<ul>
+<li>Desanonimización que es la revelación de la identidad de la persona que trabaja bajo de un nombre anónimo</li>
+<li>Deslegitimación que es la difusión de información personal o antecedentes para desacreditar públicamente a un individuo o dañar su credibilidad profesional</li>
+<li>Focalización que es la publicación de datos de contacto para facilitar el acoso directo y la presión sobre la víctima</li>
+</ul>
+<div class="concl">
+<h3>Conclusión</h3>
+<p>El doxxeo demuestra que la vulneración de la privacidad no siempre requiere explorar fallos técnicos complejos sino que suele basarse en la recopilación de materia, malintencionado de información persona, dispersa en la red por eso necesitamos revelar los riesgos de esta y la necesidad de fortalecer la protección de datos personales</p>
+</div>
+<details class="refs"><summary>Referencias y fuentes</summary><ul><li><a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.3389/fpsyg.2023.1280757">https://doi.org/10.3389/fpsyg.2023.1280757</a></li>
+<li><a target="_blank" rel="noopener noreferrer" href="http://ve.scielo.org/scielo.php?script=sci_arttext&amp;pid=S2610-80382025000200103">http://ve.scielo.org/scielo.php?script=sci_arttext&amp;pid=S2610-80382025000200103</a></li>
+<li><a target="_blank" rel="noopener noreferrer" href="https://icct.nl/sites/default/files/2024-12/Literature%20Review_Anti%20DOX.pdf">https://icct.nl/sites/default/files/2024-12/Literature%20Review_Anti%20DOX.pdf</a></li>
+<li><a target="_blank" rel="noopener noreferrer" href="https://www.researchgate.net/publication/378888788_Cyberbullying_Definition_Prevalence_Effects_Risk_and_Protective_Factors">https://www.researchgate.net/publication/378888788_Cyberbullying_Definition_Prevalence_Effects_Risk_and_Protective_Factors</a></li>
+<li><a target="_blank" rel="noopener noreferrer" href="https://www.researchgate.net/publication/408051807_Doxxing_as_a_Cybersecurity_Threat_A_Systematic_Review">https://www.researchgate.net/publication/408051807_Doxxing_as_a_Cybersecurity_Threat_A_Systematic_Review</a></li></ul></details>
+</div>
+</div></div>
+
+<div class="vista" id="v-tema-stalkeo"><div class="wrap pagina tema">
+<a class="volver" href="#temas">← Todos los temas</a>
+<h1>Stalkeo o acoso digital</h1>
+<div class="tema-cuerpo">
+<p>El <strong>stalkeo</strong>, también llamado acecho, es un patrón repetido de vigilancia, persecución, control o intimidación hacia otra persona. En el entorno digital puede incluir seguir sus movimientos en redes, enviar mensajes insistentes, crear cuentas falsas, vigilar su ubicación, difundir información privada o amenazarla. Es una forma de violencia digital y puede afectar seriamente la seguridad, privacidad y salud emocional de la víctima.</p>
+<h3>Formas comunes de stalkeo</h3>
+<ul>
+<li>Mensajes constantes aunque la persona pida que se detengan.</li>
+<li>Creación de perfiles falsos para observar, contactar o suplantar a la víctima.</li>
+<li>Vigilancia de publicaciones, historias, ubicaciones y relaciones en redes sociales.</li>
+<li>Uso de aplicaciones de rastreo, acceso no autorizado al teléfono o cuentas comprometidas.</li>
+<li>Difusión de fotos, datos personales o información íntima sin consentimiento, conocido como <em>doxing</em>.</li>
+<li>Amenazas, intimidación, extorsión sexual o presión para obtener imágenes íntimas.</li>
+</ul>
+<h3>Qué hacer si tú o alguien más sufre stalkeo</h3>
+<ol type="1">
+<li><strong>No responder, ni negociar con el agresor o agresora.</strong> Responder puede alentar más contacto; prioriza tu seguridad y busca apoyo de una persona de confianza.</li>
+<li><strong>Documentar todo antes de bloquear o eliminar.</strong> Toma capturas de pantalla con fecha, hora, usuario, URL, mensajes y amenazas; conserva capturas incluso si después eliminas el contenido.</li>
+<li><strong>Bloquear y reportar.</strong> Las cuentas, mensajes y perfiles usando las herramientas de denuncia de cada plataforma.</li>
+<li><strong>Refuerza la privacidad:</strong> revisa quién puede ver tus publicaciones, ubicación, historias, contactos y etiquetas; desactiva la ubicación en tiempo real si no es necesaria.</li>
+<li><strong>Cambiar las contraseñas y revisar los dispositivos conectados</strong>. Especialmente si el agresor pudo haber tenido acceso a tu celular, correo o cuentas.</li>
+<li><strong>No compartir contraseñas, códigos ni ubicación en tiempo real.</strong> Con personas que generan desconfianza o control.</li>
+<li><strong>Buscar apoyo especializado.</strong> Habla con una persona de confianza, una organización de apoyo, un profesional de salud mental o un servicio de atención a víctimas. ONU Mujeres recomienda no cargar con la situación en soledad y buscar asesoría especializada.</li>
+<li><strong>Denunciar si hay amenazas, acoso persistente, extorsión, difusión de contenido íntimo o riesgo físico.</strong> Si alguien siente peligro inmediato, es recomendable llamar a emergencias.</li>
+</ol>
+<div class="concl nota">
+<h3>Importante</h3>
+<p>El stalkeo no es “cuidado” ni “amor”: es un comportamiento de control que puede escalar. Guardar evidencias, romper el contacto, reforzar la privacidad y buscar apoyo son pasos clave para protegerse.</p>
+</div>
+<details class="refs"><summary>Referencias y fuentes</summary><ul><li>ONU Mujeres — <em>Guía básica: qué hacer ante la violencia digital</em>: <a target="_blank" rel="noopener noreferrer" href="https://mexico.unwomen.org/sites/default/files/2026-01/guia_basica_que_hacer_ante_la_violencia_digital.pdf">https://mexico.unwomen.org/sites/default/files/2026-01/guia_basica_que_hacer_ante_la_violencia_digital.pdf</a></li>
+<li>ONU Mujeres — <em>Guía básica: qué hacer ante la violencia digital</em> (página oficial): <a target="_blank" rel="noopener noreferrer" href="https://mexico.unwomen.org/es/digital-library/publications/2026/01/guia-basica-que-hacer-ante-la-violencia-digital-0">https://mexico.unwomen.org/es/digital-library/publications/2026/01/guia-basica-que-hacer-ante-la-violencia-digital-0</a></li>
+<li>ONU Mujeres — <em>Seguridad en internet: guía práctica para mujeres y niñas</em>: <a target="_blank" rel="noopener noreferrer" href="https://www.unwomen.org/es/articulos/articulo-explicativo/seguridad-en-internet-guia-practica-para-mujeres-y-ninas">https://www.unwomen.org/es/articulos/articulo-explicativo/seguridad-en-internet-guia-practica-para-mujeres-y-ninas</a></li>
+<li>ONU Mujeres — <em>Preguntas frecuentes: abuso digital, troleo, acecho y otras formas de violencia</em>: <a target="_blank" rel="noopener noreferrer" href="https://www.unwomen.org/es/articles/preguntas-frecuentes/preguntas-frecuentes-troleo-ciberacoso-doxing-y-otras-formas-de-violencia-contra-las-mujeres-en-la-era-digital">https://www.unwomen.org/es/articles/preguntas-frecuentes/preguntas-frecuentes-troleo-ciberacoso-doxing-y-otras-formas-de-violencia-contra-las-mujeres-en-la-era-digital</a></li>
+<li>ONU Mujeres México — <em>Violencia digital contra las mujeres y las niñas</em>: <a target="_blank" rel="noopener noreferrer" href="https://mexico.unwomen.org/sites/default/files/2024-12/BriefViolencia2024.pdf">https://mexico.unwomen.org/sites/default/files/2024-12/BriefViolencia2024.pdf</a></li>
+<li>ONU Mujeres — <em>Crear espacios digitales seguros sin troleo, doxing ni discursos de odio</em>: <a target="_blank" rel="noopener noreferrer" href="https://www.unwomen.org/es/articles/articulo-explicativo/crear-espacios-digitales-seguros-sin-troleo-doxing-ni-discursos-de-odio">https://www.unwomen.org/es/articles/articulo-explicativo/crear-espacios-digitales-seguros-sin-troleo-doxing-ni-discursos-de-odio</a></li>
+<li>ONU — <em>Día Internacional de la Eliminación de la Violencia contra la Mujer</em>: <a target="_blank" rel="noopener noreferrer" href="https://www.un.org/es/observances/ending-violence-against-women-day">https://www.un.org/es/observances/ending-violence-against-women-day</a></li>
+<li>UNFPA México — <em>ONU llama a garantizar entornos digitales seguros para mujeres y niñas</em>: <a target="_blank" rel="noopener noreferrer" href="https://mexico.unfpa.org/es/news/onu-llama-garantizar-entornos-digitales-seguros-para-mujeres-y-ni%C3%B1as-este-25N">https://mexico.unfpa.org/es/news/onu-llama-garantizar-entornos-digitales-seguros-para-mujeres-y-ni%C3%B1as-este-25N</a></li>
+<li>INCIBE — <em>¿Cómo actuar en caso de resultar víctima de malware o una amenaza?</em>: <a target="_blank" rel="noopener noreferrer" href="https://www.incibe.es/node/494011">https://www.incibe.es/node/494011</a></li>
+<li>INCIBE — <em>Me robaron la cuenta, ¿qué hago?</em>: <a target="_blank" rel="noopener noreferrer" href="https://www.incibe.es/ciudadania/blog/me-robaron-la-cuenta-que-hago">https://www.incibe.es/ciudadania/blog/me-robaron-la-cuenta-que-hago</a></li>
+<li>Ready.gov — <em>Ataque cibernético</em>: <a target="_blank" rel="noopener noreferrer" href="https://www.ready.gov/es/ataque-cibernetico">https://www.ready.gov/es/ataque-cibernetico</a></li></ul></details>
+</div>
+</div></div>
+
+<div class="vista" id="v-tema-quehacer"><div class="wrap pagina tema">
+<a class="volver" href="#temas">← Todos los temas</a>
+<h1>Qué hacer si sufres un problema de ciberseguridad</h1>
+<div class="tema-cuerpo">
+<p>Un problema de ciberseguridad puede ser ya sea por un virus, una cuenta hackeada, una estafa, la pérdida de un dispositivo, una filtración de datos o un ciberacoso. Ante cualquiera de estos casos, la respuesta debe ser rápida, ordenada y basada en evidencias.</p>
+<h3>Pasos inmediatos</h3>
+<ol type="1">
+<li><strong>No entrar en pánico y no borrar todo.</strong> Conservar los mensajes, capturas, correos, enlaces, nombres de usuario, fechas y comprobantes antes de eliminar contenido; son pruebas importantes.</li>
+<li><strong>Aísla el dispositivo afectado.</strong> Desconéctalo de Wi‑Fi y datos móviles si sospechas malware, para evitar que la amenaza se propague o reciba instrucciones del atacante.</li>
+<li><strong>Cambiar la contraseña desde otro dispositivo seguro.</strong> Empieza por el correo electrónico, porque muchas cuentas usan ese correo para recuperar acceso; luego cambia banca, redes sociales y servicios importantes.</li>
+<li><strong>Activar la autenticación multifactor</strong> y revisa sesiones activas, dispositivos conectados, correos de recuperación y números telefónicos asociados a las cuentas.</li>
+<li><strong>Analizar el equipo con antivirus actualizado</strong> y elimina aplicaciones, extensiones o archivos desconocidos. Si el daño es grave, puede ser necesario restaurar el sistema desde una copia de seguridad limpia.</li>
+<li><strong>Revisar las cuentas financieras</strong>. Se reporta al banco, cualquier transacción sospechosa o no autorizada.</li>
+<li><strong>Reporta el incidente</strong> a la plataforma afectada —banco, red social, tienda o servicio de correo— y, si corresponde, a la policía o al organismo nacional de ciberseguridad.</li>
+<li><strong>Documenta el caso.</strong> Anota qué pasó, cuándo comenzó, qué cuentas o dispositivos fueron afectados, qué acciones realizaste y qué respuestas recibiste. INCIBE recomienda identificar, contener, mitigar, recuperar y documentar los incidentes.</li>
+</ol>
+<h3>Si te robaron una cuenta</h3>
+<p>Las plataformas suelen enviar avisos cuando detectan un inicio de sesión inusual desde un dispositivo desconocido. Si recibes uno, cambia la contraseña de inmediato, cierra las sesiones desconocidas y revisa si el atacante modificó datos de recuperación, como correo, teléfono o métodos de pago.</p>
+<h3>Si hubo malware</h3>
+<p>Desconecta el equipo de la red, realiza un análisis antivirus completo, cambia las contraseñas comprometidas y contacta al banco si se vieron comprometidos datos financieros. Guarda los correos, SMS, URL y capturas de pantalla como evidencia para una posible denuncia.</p>
+<h3>Prevención general</h3>
+<ul>
+<li>Mantén copias de seguridad de archivos importantes en un disco externo o servicio confiable.</li>
+<li>No abras enlaces ni adjuntos de remitentes desconocidos.</li>
+<li>Usa contraseñas únicas y un gestor de contraseñas.</li>
+<li>Actualiza dispositivos, aplicaciones y antivirus.</li>
+</ul>
+<details class="refs"><summary>Referencias y fuentes</summary><ul><li>INCIBE — <em>Gestión de incidentes de seguridad</em>: <a target="_blank" rel="noopener noreferrer" href="https://www.incibe.es/empresas/tematicas/gestion-incidentes-seguridad">https://www.incibe.es/empresas/tematicas/gestion-incidentes-seguridad</a></li>
+<li>INCIBE — <em>Primeros auxilios digitales: qué hacer tras un ciberataque</em>: <a target="_blank" rel="noopener noreferrer" href="https://www.incibe.es/empresas/blog/primeros-auxilios-digitales-que-hacer-tras-un-ciberataque">https://www.incibe.es/empresas/blog/primeros-auxilios-digitales-que-hacer-tras-un-ciberataque</a></li>
+<li>INCIBE — <em>¿Cómo actuar en caso de resultar víctima de malware o una amenaza?</em>: <a target="_blank" rel="noopener noreferrer" href="https://www.incibe.es/node/494011">https://www.incibe.es/node/494011</a></li>
+<li>INCIBE — <em>Respuesta a incidentes</em>: <a target="_blank" rel="noopener noreferrer" href="https://www.incibe.es/incibe-cert/incidentes/respuesta-incidentes">https://www.incibe.es/incibe-cert/incidentes/respuesta-incidentes</a></li>
+<li>INCIBE — <em>Reporta tu incidente</em>: <a target="_blank" rel="noopener noreferrer" href="https://www.incibe.es/index.php/empresas/te-ayudamos/reporta-tu-incidente">https://www.incibe.es/index.php/empresas/te-ayudamos/reporta-tu-incidente</a></li>
+<li>INCIBE — <em>Respuesta a incidentes, ¿estáis preparados?</em>: <a target="_blank" rel="noopener noreferrer" href="https://www.incibe.es/index.php/empresas/blog/respuesta-incidentes-estais-preparados">https://www.incibe.es/index.php/empresas/blog/respuesta-incidentes-estais-preparados</a></li>
+<li>INCIBE — <em>Guía Nacional de Notificación y Gestión de Ciberincidentes</em>: <a target="_blank" rel="noopener noreferrer" href="https://www.incibe.es/sites/default/files/contenidos/guias/doc/guia_nacional_notificacion_gestion_ciberincidentes.pdf">https://www.incibe.es/sites/default/files/contenidos/guias/doc/guia_nacional_notificacion_gestion_ciberincidentes.pdf</a></li>
+<li>INCIBE — <em>Me robaron la cuenta, ¿qué hago?</em>: <a target="_blank" rel="noopener noreferrer" href="https://www.incibe.es/ciudadania/blog/me-robaron-la-cuenta-que-hago">https://www.incibe.es/ciudadania/blog/me-robaron-la-cuenta-que-hago</a></li>
+<li>INCIBE — <em>Tu Ayuda en Ciberseguridad</em>: <a target="_blank" rel="noopener noreferrer" href="https://www.incibe.es/linea-de-ayuda-en-ciberseguridad">https://www.incibe.es/linea-de-ayuda-en-ciberseguridad</a></li>
+<li>FDIC — <em>Seguridad cibernética</em>: <a target="_blank" rel="noopener noreferrer" href="https://www.fdic.gov/espanol/seguridad-cibernetica">https://www.fdic.gov/espanol/seguridad-cibernetica</a></li></ul></details>
+</div>
+</div></div>
+
 </main>
 
 <footer><div class="wrap">© 2026 Cardoso Oscar, Flores Fernando, López Joctan y Torres Diego. Todos los derechos reservados.</div></footer>
 
 <script>
 (function(){
-var names=['inicio','mision-vision','riesgos','consejos','sabias'];
+var names=['inicio', 'mision-vision', 'riesgos', 'temas', 'consejos', 'sabias', 'tema-contrasenas', 'tema-phishing', 'tema-credenciales', 'tema-malware', 'tema-redes', 'tema-ciberacoso', 'tema-doxxeo', 'tema-stalkeo', 'tema-quehacer'];
 function show(){
 var h=(location.hash||'').replace('#','');
 if(names.indexOf(h)<0)h='inicio';
@@ -384,7 +862,7 @@ names.forEach(function(n){
 document.getElementById('v-'+n).classList.toggle('on',n===h);
 });
 document.querySelectorAll('nav a').forEach(function(a){
-a.classList.toggle('activo',a.getAttribute('data-v')===h);
+a.classList.toggle('activo',a.getAttribute('data-v')===(h.indexOf('tema-')===0?'temas':h));
 });
 window.scrollTo(0,0);
 }
@@ -395,7 +873,7 @@ var splash=document.getElementById('splash');
 setTimeout(function(){
 splash.classList.add('fuera');
 setTimeout(function(){splash.style.display='none';},600);
-},5000);
+},200);
 
 var pw=document.getElementById('pw'),fill=document.getElementById('fill'),msg=document.getElementById('msg');
 var base='Se evalúa en tu dispositivo; no se envía a ningún lado. No uses tu contraseña real.';
